@@ -13,9 +13,9 @@ use App\Models\User;
 use App\Services\Numbering\NumberingService;
 use App\Services\Posting\PostingException;
 use App\Services\Posting\PostingService;
-use Tests\Feature\SiakuTestCase;
+use Tests\Feature\ArthalokaTestCase;
 
-class PostingServiceTest extends SiakuTestCase
+class PostingServiceTest extends ArthalokaTestCase
 {
     private function voucher(array $lines, string $date = '2026-03-15'): JournalVoucher
     {

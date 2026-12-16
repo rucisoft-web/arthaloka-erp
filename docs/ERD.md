@@ -1,4 +1,4 @@
-# ERD SIAKU
+# ERD Arthaloka ERP
 
 Dihasilkan dari skema MySQL hasil migrasi (`php artisan migrate`). Diagram per modul memakai Mermaid; GitHub/GitLab menampilkannya langsung. Versi gambar ada di folder `svg/`.
 

@@ -16,7 +16,7 @@ class DatabaseSeeder extends Seeder
         $admin = User::create([
             'name' => 'Administrator',
             'username' => 'admin',
-            'email' => 'admin@siaku.local',
+            'email' => 'admin@arthaloka.local',
             'password' => 'password',
         ]);
         DB::table('users')->where('id', $admin->id)->update(['is_super_admin' => true]);

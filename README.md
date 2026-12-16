@@ -1,4 +1,4 @@
-# SIAKU
+# Arthaloka ERP
 
 Aplikasi akuntansi dan ERP on-premise berbasis Laravel + MySQL, setara cakupan Accurate Online untuk UKM Indonesia (SAK EMKM, PPN/PPh, Coretax).
 
@@ -21,7 +21,7 @@ php artisan migrate --seed
 php artisan test
 ```
 
-Login contoh setelah seeding: `admin@siaku.local` / `password` (ganti segera).
+Login contoh setelah seeding: `admin@arthaloka.local` / `password` (ganti segera).
 
 ## Struktur
 

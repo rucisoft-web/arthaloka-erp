@@ -5,7 +5,7 @@ namespace App\Support\Database;
 use Illuminate\Database\Schema\Blueprint;
 
 /**
- * Makro Blueprint yang dipakai bersama oleh semua migrasi SIAKU.
+ * Makro Blueprint yang dipakai bersama oleh semua migrasi Arthaloka.
  *
  * Konvensi:
  * - Nilai uang DECIMAL(19,4), kuantitas DECIMAL(19,6), kurs DECIMAL(19,6) (SRS 2.5).

@@ -1,6 +1,6 @@
-# Desain basis data SIAKU (rilis 1)
+# Desain basis data Arthaloka ERP (rilis 1)
 
-Acuan: SRS SIAKU, peta proses bisnis SPKN, dan Spesifikasi form, proses, dan laporan. Diagram ada di [ERD.md](ERD.md) dan `docs/erd/svg/`.
+Acuan: SRS (nama kerja awal: SIAKU), peta proses bisnis SPKN, dan Spesifikasi form, proses, dan laporan. Diagram ada di [ERD.md](ERD.md) dan `docs/erd/svg/`.
 
 ## Cakupan
 
@@ -76,5 +76,5 @@ Di luar rilis 1 (tabel belum dibuat): Manufaktur, Aset Tetap, Proyek Kontraktor,
 cp .env.example .env && php artisan key:generate
 # atur DB_* untuk MySQL 8 (utf8mb4)
 php artisan migrate --seed      # data referensi + Data Usaha contoh "PT Contoh Usaha"
-php artisan test                # butuh database siaku_test
+php artisan test                # butuh database arthaloka_test
 ```

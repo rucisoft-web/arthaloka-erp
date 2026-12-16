@@ -11,7 +11,7 @@ use Database\Seeders\ReferenceDataSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-abstract class SiakuTestCase extends TestCase
+abstract class ArthalokaTestCase extends TestCase
 {
     use RefreshDatabase;
 

@@ -6,9 +6,9 @@ use App\Models\Ledger\Account;
 use App\Models\Sales\Customer;
 use App\Services\Numbering\NumberingService;
 use App\Support\Tenancy\CurrentCompany;
-use Tests\Feature\SiakuTestCase;
+use Tests\Feature\ArthalokaTestCase;
 
-class TenancyAndNumberingTest extends SiakuTestCase
+class TenancyAndNumberingTest extends ArthalokaTestCase
 {
     public function test_company_data_is_isolated(): void
     {
