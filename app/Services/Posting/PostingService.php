@@ -40,13 +40,15 @@ class PostingService
             $date = CarbonImmutable::parse($document->getAttribute('date'));
             $this->guardDate($document->getAttribute('company_id'), $date);
 
+            // Tidak semua dokumen punya kolom mata uang/dimensi (mis. Pengiriman Barang), jadi baca atribut mentah.
+            $attributes = $document->getAttributes();
             $draft = new JournalDraft(
-                currencyCode: $document->getAttribute('currency_code') ?? 'IDR',
-                exchangeRate: (string) ($document->getAttribute('exchange_rate') ?? '1'),
+                currencyCode: $attributes['currency_code'] ?? 'IDR',
+                exchangeRate: (string) ($attributes['exchange_rate'] ?? '1'),
                 defaults: array_filter([
-                    'branch_id' => $document->getAttribute('branch_id'),
-                    'department_id' => $document->getAttribute('department_id'),
-                    'project_id' => $document->getAttribute('project_id'),
+                    'branch_id' => $attributes['branch_id'] ?? null,
+                    'department_id' => $attributes['department_id'] ?? null,
+                    'project_id' => $attributes['project_id'] ?? null,
                 ]),
             );
             $document->buildJournal($draft);

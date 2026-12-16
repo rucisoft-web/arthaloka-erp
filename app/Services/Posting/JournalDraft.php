@@ -33,7 +33,24 @@ class JournalDraft
         return $this->add($accountId, $amountFc, 'K', $attrs);
     }
 
-    private function add(int $accountId, string $amountFc, string $side, array $attrs): static
+    /**
+     * Baris yang nilainya sudah dalam mata uang dasar (mis. HPP dari kartu stok).
+     *
+     * @param  array<string, mixed>  $attrs
+     */
+    public function debitBase(int $accountId, string $amount, array $attrs = []): static
+    {
+        return $this->add($accountId, $amount, 'D', $attrs, true);
+    }
+
+    /** @param array<string, mixed> $attrs */
+    public function creditBase(int $accountId, string $amount, array $attrs = []): static
+    {
+        return $this->add($accountId, $amount, 'K', $attrs, true);
+    }
+
+    /** @param array<string, mixed> $attrs */
+    private function add(int $accountId, string $amountFc, string $side, array $attrs, bool $isBase = false): static
     {
         if (Money::isZero($amountFc)) {
             return $this;
@@ -43,15 +60,16 @@ class JournalDraft
             $amountFc = Money::sub('0', $amountFc);
             $side = $side === 'D' ? 'K' : 'D';
         }
-        $base = Money::round(Money::mul($amountFc, $this->exchangeRate, 6), 4);
+        $base = $isBase ? Money::round($amountFc, 4) : Money::round(Money::mul($amountFc, $this->exchangeRate, 6), 4);
+        $fc = $isBase ? $base : $amountFc;
 
         $this->lines[] = array_merge($this->defaults, $attrs, [
             'account_id' => $accountId,
             'debit' => $side === 'D' ? $base : '0',
             'credit' => $side === 'K' ? $base : '0',
-            'currency_code' => $this->currencyCode,
-            'exchange_rate' => $this->exchangeRate,
-            'amount_fc' => $side === 'D' ? $amountFc : Money::sub('0', $amountFc),
+            'currency_code' => $isBase ? 'IDR' : $this->currencyCode,
+            'exchange_rate' => $isBase ? '1' : $this->exchangeRate,
+            'amount_fc' => $side === 'D' ? $fc : Money::sub('0', $fc),
         ]);
 
         return $this;

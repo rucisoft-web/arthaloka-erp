@@ -20,6 +20,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Model::shouldBeStrict(! $this->app->isProduction());
+        Model::automaticallyEagerLoadRelationships();
 
         // Alias pendek untuk kolom *_type (source_type, partner_type, attachable_type, ...).
         Relation::morphMap(['user' => User::class] + config('morph_map', []));

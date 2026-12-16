@@ -4,6 +4,7 @@ namespace App\Models\Purchase;
 
 use App\Models\Concerns\BelongsToCompany;
 use App\Models\Concerns\IsDocument;
+use App\Models\Concerns\PostsWithJournalRule;
 use App\Models\Core\Branch;
 use App\Models\Core\Currency;
 use App\Models\Core\Department;
@@ -15,6 +16,8 @@ use App\Models\Core\ShippingMethod;
 use App\Models\Ledger\JournalEntry;
 use App\Models\Tax\TaxTransactionCode;
 use App\Models\User;
+use App\Services\Posting\Contracts\Postable;
+use App\Services\Posting\Rules\PurchaseInvoiceRule;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -22,9 +25,11 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 /**
  * Tabel `purchase_invoices`.
  */
-class PurchaseInvoice extends Model
+class PurchaseInvoice extends Model implements Postable
 {
-    use BelongsToCompany, IsDocument;
+    use BelongsToCompany, IsDocument, PostsWithJournalRule;
+
+    public const JOURNAL_RULE = PurchaseInvoiceRule::class;
 
     protected $guarded = ['id'];
 

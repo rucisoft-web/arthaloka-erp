@@ -4,6 +4,7 @@ namespace App\Models\Sales;
 
 use App\Models\Concerns\BelongsToCompany;
 use App\Models\Concerns\IsDocument;
+use App\Models\Concerns\PostsWithJournalRule;
 use App\Models\Core\Branch;
 use App\Models\Core\Currency;
 use App\Models\Core\Department;
@@ -13,15 +14,19 @@ use App\Models\Core\Project;
 use App\Models\Ledger\JournalEntry;
 use App\Models\Tax\TaxCode;
 use App\Models\User;
+use App\Services\Posting\Contracts\Postable;
+use App\Services\Posting\Rules\SalesDownPaymentRule;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
  * Tabel `sales_down_payments`.
  */
-class SalesDownPayment extends Model
+class SalesDownPayment extends Model implements Postable
 {
-    use BelongsToCompany, IsDocument;
+    use BelongsToCompany, IsDocument, PostsWithJournalRule;
+
+    public const JOURNAL_RULE = SalesDownPaymentRule::class;
 
     protected $guarded = ['id'];
 

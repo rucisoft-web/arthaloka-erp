@@ -4,6 +4,7 @@ namespace App\Models\Sales;
 
 use App\Models\Concerns\BelongsToCompany;
 use App\Models\Concerns\IsDocument;
+use App\Models\Concerns\PostsWithJournalRule;
 use App\Models\Core\Branch;
 use App\Models\Core\Currency;
 use App\Models\Core\Department;
@@ -16,6 +17,8 @@ use App\Models\Ledger\JournalEntry;
 use App\Models\Payroll\Employee;
 use App\Models\Tax\TaxTransactionCode;
 use App\Models\User;
+use App\Services\Posting\Contracts\Postable;
+use App\Services\Posting\Rules\SalesInvoiceRule;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -23,9 +26,11 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 /**
  * Tabel `sales_invoices`.
  */
-class SalesInvoice extends Model
+class SalesInvoice extends Model implements Postable
 {
-    use BelongsToCompany, IsDocument;
+    use BelongsToCompany, IsDocument, PostsWithJournalRule;
+
+    public const JOURNAL_RULE = SalesInvoiceRule::class;
 
     protected $guarded = ['id'];
 

@@ -5,6 +5,7 @@ namespace App\Models\Purchase;
 use App\Models\CashBank\BankAccount;
 use App\Models\Concerns\BelongsToCompany;
 use App\Models\Concerns\IsDocument;
+use App\Models\Concerns\PostsWithJournalRule;
 use App\Models\Core\Branch;
 use App\Models\Core\Currency;
 use App\Models\Core\Department;
@@ -12,6 +13,8 @@ use App\Models\Core\NumberFormat;
 use App\Models\Core\Project;
 use App\Models\Ledger\JournalEntry;
 use App\Models\User;
+use App\Services\Posting\Contracts\Postable;
+use App\Services\Posting\Rules\PurchasePaymentRule;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -19,9 +22,11 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 /**
  * Tabel `purchase_payments`.
  */
-class PurchasePayment extends Model
+class PurchasePayment extends Model implements Postable
 {
-    use BelongsToCompany, IsDocument;
+    use BelongsToCompany, IsDocument, PostsWithJournalRule;
+
+    public const JOURNAL_RULE = PurchasePaymentRule::class;
 
     protected $guarded = ['id'];
 
