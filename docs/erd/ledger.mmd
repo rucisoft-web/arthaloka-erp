@@ -1,0 +1,198 @@
+erDiagram
+    accounts {
+        bigint id PK
+        bigint company_id FK
+        bigint parent_id FK
+        varchar_30 code
+        varchar_150 name
+        varchar_150 name_en
+        varchar_30 type
+        char_1 normal_balance
+        char_3 currency_code FK
+        bool is_header
+        tinyint level
+        varchar_30 cash_flow_category
+        varchar_60 report_group
+        varchar_20 fiscal_correction
+        varchar_60 system_key
+        bool is_active
+    }
+    account_mappings {
+        bigint id PK
+        bigint company_id FK
+        varchar_60 key
+        bigint account_id FK
+    }
+    fiscal_years {
+        bigint id PK
+        bigint company_id FK
+        smallint year
+        date start_date
+        date end_date
+        varchar_10 status
+        bigint closing_journal_entry_id
+        bigint closed_by FK
+        timestamp closed_at
+    }
+    fiscal_periods {
+        bigint id PK
+        bigint company_id FK
+        bigint fiscal_year_id FK
+        tinyint period
+        date start_date
+        date end_date
+        varchar_10 status
+        json month_end_steps
+        bigint closed_by FK
+        timestamp closed_at
+    }
+    journal_entries {
+        bigint id PK
+        bigint company_id FK
+        bigint branch_id FK
+        varchar_40 number
+        date date
+        bigint fiscal_period_id FK
+        varchar_60 source_type
+        bigint source_id
+        varchar_40 source_number
+        varchar_255 description
+        decimal_19_4 total_debit
+        decimal_19_4 total_credit
+        bool is_closing
+        bool is_reversal
+        bigint reversed_entry_id FK
+    }
+    journal_lines {
+        bigint id PK
+        bigint company_id FK
+        bigint journal_entry_id FK
+        smallint line_no
+        bigint account_id FK
+        date date
+        decimal_19_4 debit
+        decimal_19_4 credit
+        char_3 currency_code FK
+        decimal_19_6 exchange_rate
+        decimal_19_4 amount_fc
+        bigint branch_id FK
+        bigint department_id FK
+        bigint project_id FK
+        varchar_20 partner_type
+        bigint partner_id
+        varchar_60 source_line_type
+        bigint source_line_id
+        varchar_255 memo
+    }
+    opening_balances {
+        bigint id PK
+        bigint company_id FK
+        bigint account_id FK
+        bigint branch_id FK
+        bigint department_id FK
+        bigint project_id FK
+        date date
+        decimal_19_4 debit
+        decimal_19_4 credit
+        decimal_19_4 amount_fc
+        bigint journal_entry_id FK
+    }
+    journal_vouchers {
+        bigint id PK
+        bigint company_id FK
+        bigint branch_id FK
+        bigint department_id FK
+        bigint project_id FK
+        varchar_40 number
+        date date
+        varchar_20 status
+        char_3 currency_code FK
+        decimal_19_6 exchange_rate
+        bigint journal_entry_id FK
+        varchar_30 transaction_type
+    }
+    journal_voucher_lines {
+        bigint id PK
+        bigint company_id FK
+        bigint journal_voucher_id FK
+        smallint line_no
+        bigint account_id FK
+        decimal_19_4 debit
+        decimal_19_4 credit
+        bigint department_id FK
+        bigint project_id FK
+        varchar_20 partner_type
+        bigint partner_id
+        varchar_255 memo
+    }
+    expense_entries {
+        bigint id PK
+        bigint company_id FK
+        bigint branch_id FK
+        bigint department_id FK
+        bigint project_id FK
+        varchar_40 number
+        date date
+        varchar_20 status
+        char_3 currency_code FK
+        decimal_19_6 exchange_rate
+        bigint journal_entry_id FK
+        bigint payable_account_id FK
+        date due_date
+        bigint vendor_id FK
+        decimal_19_4 total
+        decimal_19_4 paid_amount
+    }
+    expense_entry_lines {
+        bigint id PK
+        bigint company_id FK
+        bigint expense_entry_id FK
+        smallint line_no
+        bigint account_id FK
+        decimal_19_4 amount
+        bigint tax_code_id FK
+        bigint department_id FK
+        bigint project_id FK
+        varchar_255 memo
+    }
+    recurring_transactions {
+        bigint id PK
+        bigint company_id FK
+        varchar_100 name
+        varchar_60 document_type
+        json template
+        bool is_favorite_only
+        varchar_10 frequency
+        smallint interval
+        tinyint day_of_month
+        date start_date
+        date end_date
+        date next_run_date
+        varchar_10 create_as
+        timestamp last_run_at
+        bool is_active
+    }
+    vendors {
+        bigint id PK
+    }
+    tax_codes {
+        bigint id PK
+    }
+    accounts |o--o{ accounts : "parent_id"
+    accounts ||--o{ account_mappings : "account_id"
+    fiscal_years ||--o{ fiscal_periods : "fiscal_year_id"
+    fiscal_periods |o--o{ journal_entries : "fiscal_period_id"
+    journal_entries |o--o{ journal_entries : "reversed_entry_id"
+    accounts ||--o{ journal_lines : "account_id"
+    journal_entries ||--o{ journal_lines : "journal_entry_id"
+    accounts ||--o{ opening_balances : "account_id"
+    journal_entries |o--o{ opening_balances : "journal_entry_id"
+    journal_entries |o--o{ journal_vouchers : "journal_entry_id"
+    accounts ||--o{ journal_voucher_lines : "account_id"
+    journal_vouchers ||--o{ journal_voucher_lines : "journal_voucher_id"
+    journal_entries |o--o{ expense_entries : "journal_entry_id"
+    accounts ||--o{ expense_entries : "payable_account_id"
+    vendors |o--o{ expense_entries : "vendor_id"
+    accounts ||--o{ expense_entry_lines : "account_id"
+    expense_entries ||--o{ expense_entry_lines : "expense_entry_id"
+    tax_codes |o--o{ expense_entry_lines : "tax_code_id"

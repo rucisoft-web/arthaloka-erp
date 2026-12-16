@@ -1,0 +1,140 @@
+erDiagram
+    document_charges {
+        bigint id PK
+        bigint company_id FK
+        varchar_255 chargeable_type
+        bigint chargeable_id
+        smallint line_no
+        bigint account_id FK
+        decimal_19_4 amount
+        bigint tax_code_id FK
+        decimal_19_4 tax_amount
+        bigint vendor_id FK
+        bool allocate_to_cost
+        varchar_10 allocation_method
+        varchar_255 memo
+    }
+    document_comments {
+        bigint id PK
+        bigint company_id FK
+        varchar_255 commentable_type
+        bigint commentable_id
+        bigint user_id FK
+        text body
+    }
+    approval_rules {
+        bigint id PK
+        bigint company_id FK
+        varchar_60 document_type
+        varchar_100 name
+        bigint branch_id FK
+        decimal_19_4 min_amount
+        json conditions
+        smallint priority
+        bool is_active
+    }
+    approval_rule_steps {
+        bigint id PK
+        bigint company_id FK
+        bigint approval_rule_id FK
+        tinyint level
+        bigint approver_user_id FK
+        bigint approver_role_id
+    }
+    approval_requests {
+        bigint id PK
+        bigint company_id FK
+        varchar_255 approvable_type
+        bigint approvable_id
+        bigint approval_rule_id FK
+        tinyint current_level
+        varchar_15 status
+        bigint requested_by FK
+    }
+    approval_actions {
+        bigint id PK
+        bigint company_id FK
+        bigint approval_request_id FK
+        tinyint level
+        bigint user_id FK
+        varchar_10 action
+        varchar_10 channel
+    }
+    report_definitions {
+        bigint id PK
+        varchar_60 code UK
+        varchar_40 group
+        varchar_150 name
+        text description
+        varchar_255 generator_class
+        json default_params
+        json available_columns
+        varchar_80 permission
+    }
+    saved_reports {
+        bigint id PK
+        bigint company_id FK
+        bigint user_id FK
+        varchar_60 report_code FK
+        varchar_150 name
+        json params
+        json columns
+        bool is_favorite
+        bool is_shared
+        varchar_20 email_schedule
+    }
+    notifications {
+        char_36 id PK
+        varchar_255 type
+        varchar_255 notifiable_type
+        bigint notifiable_id
+        text data
+        timestamp read_at
+    }
+    roles {
+        bigint id PK
+        bigint company_id
+        varchar_255 name
+        varchar_255 guard_name
+    }
+    permissions {
+        bigint id PK
+        varchar_255 name
+        varchar_255 guard_name
+    }
+    model_has_roles {
+        bigint role_id PK,FK
+        varchar_255 model_type PK
+        bigint model_id PK
+        bigint company_id PK
+    }
+    model_has_permissions {
+        bigint permission_id PK,FK
+        varchar_255 model_type PK
+        bigint model_id PK
+        bigint company_id PK
+    }
+    role_has_permissions {
+        bigint permission_id PK,FK
+        bigint role_id PK,FK
+    }
+    accounts {
+        bigint id PK
+    }
+    tax_codes {
+        bigint id PK
+    }
+    vendors {
+        bigint id PK
+    }
+    accounts ||--o{ document_charges : "account_id"
+    tax_codes |o--o{ document_charges : "tax_code_id"
+    vendors |o--o{ document_charges : "vendor_id"
+    approval_rules ||--o{ approval_rule_steps : "approval_rule_id"
+    approval_rules |o--o{ approval_requests : "approval_rule_id"
+    approval_requests ||--o{ approval_actions : "approval_request_id"
+    report_definitions ||--o{ saved_reports : "report_code"
+    roles ||--o{ model_has_roles : "role_id"
+    permissions ||--o{ model_has_permissions : "permission_id"
+    permissions ||--o{ role_has_permissions : "permission_id"
+    roles ||--o{ role_has_permissions : "role_id"

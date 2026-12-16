@@ -1,0 +1,232 @@
+erDiagram
+    users {
+        bigint id PK
+        varchar_255 name
+        varchar_50 username UK
+        varchar_255 email UK
+        timestamp email_verified_at
+        varchar_255 password
+        bool is_active
+        bool is_super_admin
+        varchar_5 locale
+        text two_factor_secret
+        text two_factor_recovery_codes
+        timestamp two_factor_confirmed_at
+        timestamp last_login_at
+        varchar_45 last_login_ip
+        varchar_100 remember_token
+    }
+    currencies {
+        char_3 code PK
+        varchar_60 name
+        varchar_10 symbol
+        tinyint decimals
+    }
+    companies {
+        bigint id PK
+        varchar_20 code UK
+        varchar_150 name
+        varchar_50 business_category
+        varchar_100 business_field
+        text address
+        varchar_100 city
+        varchar_100 province
+        varchar_10 postal_code
+        varchar_30 phone
+        varchar_30 fax
+        varchar_150 email
+        varchar_255 logo_path
+        varchar_150 tax_name
+        text npwp
+        varchar_22 nitku
+        varchar_10 klu
+        bool is_pkp
+        varchar_50 pkp_number
+        date pkp_date
+        varchar_50 tax_business_type
+        varchar_20 income_tax_scheme
+        varchar_20 accounting_standard
+        char_3 base_currency FK
+        date start_date
+        tinyint fiscal_year_start_month
+        date lock_date
+        varchar_10 inventory_cost_method
+        bool allow_negative_stock
+        varchar_40 timezone
+        bool is_active
+    }
+    branches {
+        bigint id PK
+        bigint company_id FK
+        varchar_20 code
+        varchar_100 name
+        text address
+        varchar_30 phone
+        varchar_22 nitku
+        bool is_head_office
+        bool is_active
+    }
+    departments {
+        bigint id PK
+        bigint company_id FK
+        bigint parent_id FK
+        varchar_20 code
+        varchar_100 name
+        bool is_active
+    }
+    projects {
+        bigint id PK
+        bigint company_id FK
+        varchar_20 code
+        varchar_150 name
+        date start_date
+        date end_date
+        varchar_20 status
+    }
+    company_user {
+        bigint id PK
+        bigint company_id FK
+        bigint user_id FK
+        bool is_active
+        bool own_transactions_only
+        bool hide_cost
+        varchar_20 access_restriction
+        json access_schedule
+    }
+    user_access_scopes {
+        bigint id PK
+        bigint company_id FK
+        bigint user_id FK
+        varchar_20 scope_type
+        bigint scope_id
+    }
+    settings {
+        bigint id PK
+        bigint company_id FK
+        varchar_40 group
+        varchar_80 key
+        json value
+    }
+    exchange_rates {
+        bigint id PK
+        bigint company_id FK
+        char_3 currency_code FK
+        date date
+        decimal_19_6 rate
+        decimal_19_6 tax_rate
+    }
+    number_formats {
+        bigint id PK
+        bigint company_id FK
+        bigint branch_id FK
+        varchar_60 document_type
+        varchar_30 scope_type
+        bigint scope_id
+        varchar_60 name
+        varchar_80 pattern
+        varchar_10 reset_period
+        bool allow_manual
+        bool is_default
+    }
+    number_sequences {
+        bigint id PK
+        bigint company_id FK
+        varchar_10 period_key
+        int last_number
+    }
+    payment_terms {
+        bigint id PK
+        bigint company_id FK
+        varchar_20 code
+        varchar_60 name
+        smallint due_days
+        smallint discount_days
+        decimal_7_4 discount_percent
+        bool is_cod
+        bool is_active
+    }
+    shipping_methods {
+        bigint id PK
+        bigint company_id FK
+        varchar_60 name
+        bool is_active
+    }
+    fob_terms {
+        bigint id PK
+        bigint company_id FK
+        varchar_60 name
+        varchar_20 responsibility
+    }
+    attachments {
+        bigint id PK
+        bigint company_id FK
+        varchar_255 attachable_type
+        bigint attachable_id
+        varchar_20 disk
+        varchar_255 path
+        varchar_255 original_name
+        varchar_100 mime_type
+        bigint size
+        bigint uploaded_by FK
+    }
+    audit_logs {
+        bigint id PK
+        bigint company_id
+        bigint user_id
+        varchar_30 event
+        varchar_40 module
+        varchar_255 auditable_type
+        bigint auditable_id
+        varchar_40 document_number
+        json old_values
+        json new_values
+        varchar_45 ip
+        varchar_255 user_agent
+    }
+    partner_addresses {
+        bigint id PK
+        bigint company_id FK
+        varchar_255 partner_type
+        bigint partner_id
+        varchar_10 type
+        varchar_60 label
+        text street
+        varchar_100 city
+        varchar_100 province
+        varchar_10 postal_code
+        varchar_60 country
+        bool is_default
+    }
+    partner_contacts {
+        bigint id PK
+        bigint company_id FK
+        varchar_255 partner_type
+        bigint partner_id
+        varchar_100 name
+        varchar_60 position
+        varchar_150 email
+        varchar_30 mobile
+    }
+    currencies ||--o{ companies : "base_currency"
+    companies ||--o{ branches : "company_id"
+    companies ||--o{ departments : "company_id"
+    departments |o--o{ departments : "parent_id"
+    companies ||--o{ projects : "company_id"
+    companies ||--o{ company_user : "company_id"
+    users ||--o{ company_user : "user_id"
+    companies ||--o{ user_access_scopes : "company_id"
+    users ||--o{ user_access_scopes : "user_id"
+    companies ||--o{ settings : "company_id"
+    companies ||--o{ exchange_rates : "company_id"
+    currencies ||--o{ exchange_rates : "currency_code"
+    branches |o--o{ number_formats : "branch_id"
+    companies ||--o{ number_formats : "company_id"
+    companies ||--o{ number_sequences : "company_id"
+    number_formats ||--o{ number_sequences : "number_format_id"
+    companies ||--o{ payment_terms : "company_id"
+    companies ||--o{ shipping_methods : "company_id"
+    companies ||--o{ fob_terms : "company_id"
+    companies ||--o{ attachments : "company_id"
+    users |o--o{ attachments : "uploaded_by"
+    companies ||--o{ partner_addresses : "company_id"
+    companies ||--o{ partner_contacts : "company_id"

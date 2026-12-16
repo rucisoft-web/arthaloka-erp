@@ -1,0 +1,140 @@
+erDiagram
+    tax_codes {
+        bigint id PK
+        bigint company_id FK
+        varchar_20 code
+        varchar_100 name
+        varchar_20 type
+        decimal_9_6 rate
+        bool is_withholding
+        bool use_dpp_other
+        varchar_20 tax_object_code
+        bigint sales_account_id FK
+        bigint purchase_account_id FK
+        bool is_active
+    }
+    tax_rates {
+        bigint id PK
+        bigint company_id FK
+        bigint tax_code_id FK
+        date effective_from
+        date effective_to
+        decimal_9_6 rate
+        smallint dpp_numerator
+        smallint dpp_denominator
+    }
+    tax_transaction_codes {
+        char_2 code PK
+        varchar_255 name
+        varchar_10 direction
+        bool uses_dpp_other
+    }
+    tax_invoice_ranges {
+        bigint id PK
+        bigint company_id FK
+        smallint year
+        varchar_10 prefix
+        bigint start_number
+        bigint end_number
+        bigint next_number
+        bool is_active
+    }
+    coretax_exports {
+        bigint id PK
+        bigint company_id FK
+        bigint branch_id FK
+        varchar_20 type
+        smallint period_year
+        tinyint period_month
+        int document_count
+        varchar_255 file_path
+        varchar_15 status
+        varchar_255 response_file_path
+        timestamp response_imported_at
+    }
+    tax_invoices {
+        bigint id PK
+        bigint company_id FK
+        bigint branch_id FK
+        varchar_6 direction
+        varchar_10 kind
+        varchar_60 source_type
+        bigint source_id
+        varchar_20 partner_type
+        bigint partner_id
+        varchar_30 tax_invoice_number
+        date tax_invoice_date
+        smallint period_year
+        tinyint period_month
+        char_2 transaction_code FK
+        varchar_100 additional_info
+        varchar_10 counterparty_id_type
+        text counterparty_tax_id
+        varchar_22 counterparty_nitku
+        varchar_150 counterparty_name
+        text counterparty_address
+        decimal_19_4 dpp_amount
+        decimal_19_4 dpp_other_amount
+        decimal_19_4 ppn_amount
+        decimal_19_4 ppnbm_amount
+        bigint replaces_tax_invoice_id FK
+        bool is_creditable
+        smallint credit_period_year
+        tinyint credit_period_month
+        varchar_15 status
+        bigint coretax_export_id FK
+        varchar_60 coretax_reference
+    }
+    withholding_slips {
+        bigint id PK
+        bigint company_id FK
+        bigint branch_id FK
+        varchar_20 direction
+        bigint tax_code_id FK
+        varchar_20 tax_object_code
+        varchar_40 number
+        date date
+        smallint period_year
+        tinyint period_month
+        varchar_60 source_type
+        bigint source_id
+        varchar_20 partner_type
+        bigint partner_id
+        varchar_10 counterparty_id_type
+        text counterparty_tax_id
+        varchar_22 counterparty_nitku
+        varchar_150 counterparty_name
+        varchar_60 reference_document
+        decimal_19_4 base_amount
+        decimal_9_6 rate
+        decimal_19_4 tax_amount
+        varchar_15 status
+        bigint coretax_export_id FK
+    }
+    tax_payments {
+        bigint id PK
+        bigint company_id FK
+        varchar_20 tax_type
+        smallint period_year
+        tinyint period_month
+        varchar_30 billing_code
+        varchar_30 ntpn
+        date paid_date
+        decimal_19_4 amount
+        bigint cash_payment_id FK
+    }
+    accounts {
+        bigint id PK
+    }
+    cash_payments {
+        bigint id PK
+    }
+    accounts |o--o{ tax_codes : "purchase_account_id"
+    accounts |o--o{ tax_codes : "sales_account_id"
+    tax_codes ||--o{ tax_rates : "tax_code_id"
+    coretax_exports |o--o{ tax_invoices : "coretax_export_id"
+    tax_invoices |o--o{ tax_invoices : "replaces_tax_invoice_id"
+    tax_transaction_codes |o--o{ tax_invoices : "transaction_code"
+    coretax_exports |o--o{ withholding_slips : "coretax_export_id"
+    tax_codes ||--o{ withholding_slips : "tax_code_id"
+    cash_payments |o--o{ tax_payments : "cash_payment_id"

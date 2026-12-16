@@ -1,0 +1,518 @@
+erDiagram
+    vendor_categories {
+        bigint id PK
+        bigint company_id FK
+        varchar_100 name
+    }
+    vendors {
+        bigint id PK
+        bigint company_id FK
+        varchar_30 code
+        varchar_150 name
+        bigint category_id FK
+        varchar_15 vendor_type
+        varchar_30 phone
+        varchar_30 mobile
+        varchar_150 email
+        varchar_150 website
+        bigint payment_term_id FK
+        bool is_cod
+        decimal_7_4 default_discount_percent
+        varchar_255 default_description
+        char_3 currency_code FK
+        bigint payable_account_id FK
+        bigint down_payment_account_id FK
+        bigint purchase_account_id FK
+        varchar_10 tax_id_type
+        text tax_id_number
+        varchar_150 tax_name
+        varchar_22 nitku
+        text tax_address
+        bool is_pkp
+        varchar_25 tax_transaction_type
+        bigint default_pph_tax_code_id FK
+        bool is_active
+    }
+    vendor_bank_accounts {
+        bigint id PK
+        bigint company_id FK
+        bigint vendor_id FK
+        varchar_60 bank_name
+        text account_number
+        varchar_150 account_holder
+        bool is_default
+    }
+    vendor_branch {
+        bigint vendor_id PK,FK
+        bigint branch_id PK,FK
+    }
+    vendor_prices {
+        bigint id PK
+        bigint company_id FK
+        bigint vendor_id FK
+        bigint item_id FK
+        bigint unit_id FK
+        char_3 currency_code FK
+        decimal_19_6 min_qty
+        decimal_19_4 price
+        varchar_30 discount_percent
+        date effective_from
+        date effective_to
+    }
+    purchase_requests {
+        bigint id PK
+        bigint company_id FK
+        bigint branch_id FK
+        bigint department_id FK
+        bigint project_id FK
+        varchar_40 number
+        date date
+        varchar_20 status
+        varchar_10 request_type
+        decimal_19_4 estimated_total
+    }
+    purchase_request_lines {
+        bigint id PK
+        bigint company_id FK
+        bigint purchase_request_id FK
+        smallint line_no
+        bigint item_id FK
+        varchar_255 item_name
+        bigint unit_id FK
+        decimal_19_6 qty
+        decimal_19_6 unit_ratio
+        decimal_19_6 qty_base
+        bigint warehouse_id FK
+        bigint department_id FK
+        bigint project_id FK
+        date required_date
+        decimal_19_4 estimated_price
+        decimal_19_6 qty_ordered
+    }
+    purchase_orders {
+        bigint id PK
+        bigint company_id FK
+        bigint branch_id FK
+        bigint department_id FK
+        bigint project_id FK
+        varchar_40 number
+        date date
+        varchar_20 status
+        char_3 currency_code FK
+        decimal_19_6 exchange_rate
+        bigint vendor_id FK
+        bigint payment_term_id FK
+        bigint vendor_bank_account_id FK
+        text ship_to_address
+        date ship_date
+        bigint shipping_method_id FK
+        bigint fob_term_id FK
+        bool auto_close
+        bool tax_inclusive
+        decimal_19_4 subtotal
+        varchar_30 discount_percent
+        decimal_19_4 discount_amount
+        decimal_19_4 dpp_amount
+        decimal_19_4 dpp_other_amount
+        decimal_19_4 tax_amount
+        decimal_19_4 luxury_tax_amount
+        decimal_19_4 charges_amount
+        decimal_19_4 total
+        decimal_19_4 down_payment_used
+    }
+    purchase_order_lines {
+        bigint id PK
+        bigint company_id FK
+        bigint purchase_order_id FK
+        smallint line_no
+        bigint item_id FK
+        varchar_255 item_name
+        bigint unit_id FK
+        decimal_19_6 qty
+        decimal_19_6 unit_ratio
+        decimal_19_6 qty_base
+        bigint warehouse_id FK
+        bigint department_id FK
+        bigint project_id FK
+        decimal_19_4 unit_price
+        varchar_30 discount_percent
+        decimal_19_4 discount_amount
+        bigint tax_code_id FK
+        bigint tax2_code_id FK
+        decimal_19_4 dpp_amount
+        decimal_19_4 tax_amount
+        decimal_19_4 line_total
+        bigint purchase_request_line_id FK
+        bigint sales_order_line_id FK
+        decimal_19_6 qty_received
+        decimal_19_6 qty_invoiced
+    }
+    goods_receipts {
+        bigint id PK
+        bigint company_id FK
+        bigint branch_id FK
+        bigint department_id FK
+        bigint project_id FK
+        varchar_40 number
+        date date
+        varchar_20 status
+        char_3 currency_code FK
+        decimal_19_6 exchange_rate
+        bigint journal_entry_id FK
+        bigint vendor_id FK
+        varchar_50 vendor_delivery_number
+        text address
+        date ship_date
+        bigint shipping_method_id FK
+        bigint fob_term_id FK
+    }
+    goods_receipt_lines {
+        bigint id PK
+        bigint company_id FK
+        bigint goods_receipt_id FK
+        smallint line_no
+        bigint item_id FK
+        varchar_255 item_name
+        bigint unit_id FK
+        decimal_19_6 qty
+        decimal_19_6 unit_ratio
+        decimal_19_6 qty_base
+        bigint warehouse_id FK
+        bigint department_id FK
+        bigint project_id FK
+        bigint purchase_order_line_id FK
+        decimal_19_4 unit_price
+        decimal_19_4 line_total
+        varchar_80 serial_or_batch
+        date expiry_date
+        decimal_19_6 qty_invoiced
+        decimal_19_6 qty_returned
+    }
+    purchase_down_payments {
+        bigint id PK
+        bigint company_id FK
+        bigint branch_id FK
+        bigint department_id FK
+        bigint project_id FK
+        varchar_40 number
+        date date
+        varchar_20 status
+        char_3 currency_code FK
+        decimal_19_6 exchange_rate
+        bigint journal_entry_id FK
+        bigint vendor_id FK
+        bigint purchase_order_id FK
+        bigint payment_term_id FK
+        date due_date
+        varchar_50 vendor_invoice_number
+        bigint vendor_bank_account_id FK
+        bigint tax_code_id FK
+        bool tax_inclusive
+        decimal_19_4 dpp_amount
+        decimal_19_4 tax_amount
+        decimal_19_4 total
+        decimal_19_4 used_amount
+        decimal_19_4 paid_amount
+        varchar_30 tax_invoice_number
+        date tax_invoice_date
+    }
+    purchase_invoices {
+        bigint id PK
+        bigint company_id FK
+        bigint branch_id FK
+        bigint department_id FK
+        bigint project_id FK
+        varchar_40 number
+        date date
+        varchar_20 status
+        char_3 currency_code FK
+        decimal_19_6 exchange_rate
+        bigint journal_entry_id FK
+        bigint vendor_id FK
+        varchar_50 vendor_invoice_number
+        bigint payment_term_id FK
+        date due_date
+        bigint vendor_bank_account_id FK
+        text address
+        date ship_date
+        bigint shipping_method_id FK
+        bigint fob_term_id FK
+        varchar_10 invoice_kind
+        bool is_opening_balance
+        bool is_advance_billing
+        bool tax_inclusive
+        decimal_19_4 subtotal
+        varchar_30 discount_percent
+        decimal_19_4 discount_amount
+        decimal_19_4 dpp_amount
+        decimal_19_4 dpp_other_amount
+        decimal_19_4 tax_amount
+        decimal_19_4 luxury_tax_amount
+        decimal_19_4 charges_amount
+        decimal_19_4 total
+        decimal_19_4 down_payment_amount
+        decimal_19_4 returned_amount
+        decimal_19_4 paid_amount
+        decimal_19_4 balance_due
+        varchar_25 tax_transaction_type
+        char_2 tax_transaction_code FK
+        varchar_30 tax_invoice_number
+        date tax_invoice_date
+    }
+    purchase_invoice_lines {
+        bigint id PK
+        bigint company_id FK
+        bigint purchase_invoice_id FK
+        smallint line_no
+        bigint item_id FK
+        varchar_255 item_name
+        bigint unit_id FK
+        decimal_19_6 qty
+        decimal_19_6 unit_ratio
+        decimal_19_6 qty_base
+        bigint warehouse_id FK
+        bigint department_id FK
+        bigint project_id FK
+        decimal_19_4 unit_price
+        varchar_30 discount_percent
+        decimal_19_4 discount_amount
+        bigint tax_code_id FK
+        bigint tax2_code_id FK
+        decimal_19_4 dpp_amount
+        decimal_19_4 tax_amount
+        decimal_19_4 line_total
+        bigint purchase_order_line_id FK
+        bigint goods_receipt_line_id FK
+        bigint account_id FK
+        decimal_19_4 landed_cost_amount
+        varchar_80 serial_or_batch
+        date expiry_date
+        decimal_19_6 qty_returned
+    }
+    purchase_invoice_down_payments {
+        bigint id PK
+        bigint company_id FK
+        bigint purchase_invoice_id FK
+        bigint purchase_down_payment_id FK
+        decimal_19_4 amount
+        decimal_19_4 tax_amount
+    }
+    purchase_payments {
+        bigint id PK
+        bigint company_id FK
+        bigint branch_id FK
+        bigint department_id FK
+        bigint project_id FK
+        varchar_40 number
+        date date
+        varchar_20 status
+        char_3 currency_code FK
+        decimal_19_6 exchange_rate
+        bigint journal_entry_id FK
+        bigint vendor_id FK
+        bigint bank_account_id FK
+        varchar_40 voucher_number
+        varchar_20 payment_method
+        varchar_40 cheque_number
+        date cheque_date
+        decimal_19_4 amount
+        decimal_19_4 bank_charge_amount
+    }
+    purchase_payment_allocations {
+        bigint id PK
+        bigint company_id FK
+        bigint purchase_payment_id FK
+        bigint purchase_invoice_id FK
+        bigint purchase_down_payment_id FK
+        bigint expense_entry_id FK
+        decimal_19_4 amount
+        decimal_19_4 discount_amount
+        bigint discount_account_id FK
+        bigint pph_tax_code_id FK
+        decimal_19_4 pph_base_amount
+        decimal_19_4 pph_amount
+        decimal_19_4 fx_gain_loss
+    }
+    purchase_returns {
+        bigint id PK
+        bigint company_id FK
+        bigint branch_id FK
+        bigint department_id FK
+        bigint project_id FK
+        varchar_40 number
+        date date
+        varchar_20 status
+        char_3 currency_code FK
+        decimal_19_6 exchange_rate
+        bigint journal_entry_id FK
+        bigint vendor_id FK
+        varchar_15 return_source
+        bigint purchase_invoice_id FK
+        bigint goods_receipt_id FK
+        bigint purchase_down_payment_id FK
+        text to_address
+        bool tax_inclusive
+        decimal_19_4 subtotal
+        varchar_30 discount_percent
+        decimal_19_4 discount_amount
+        decimal_19_4 dpp_amount
+        decimal_19_4 dpp_other_amount
+        decimal_19_4 tax_amount
+        decimal_19_4 luxury_tax_amount
+        decimal_19_4 charges_amount
+        decimal_19_4 total
+        varchar_15 settlement
+        date tax_invoice_date
+        varchar_30 tax_invoice_number
+        varchar_40 return_document_number
+    }
+    purchase_return_lines {
+        bigint id PK
+        bigint company_id FK
+        bigint purchase_return_id FK
+        smallint line_no
+        bigint item_id FK
+        varchar_255 item_name
+        bigint unit_id FK
+        decimal_19_6 qty
+        decimal_19_6 unit_ratio
+        decimal_19_6 qty_base
+        bigint warehouse_id FK
+        bigint department_id FK
+        bigint project_id FK
+        decimal_19_4 unit_price
+        varchar_30 discount_percent
+        decimal_19_4 discount_amount
+        bigint tax_code_id FK
+        bigint tax2_code_id FK
+        decimal_19_4 dpp_amount
+        decimal_19_4 tax_amount
+        decimal_19_4 line_total
+        bigint purchase_invoice_line_id FK
+        bigint goods_receipt_line_id FK
+        varchar_80 serial_or_batch
+        decimal_19_4 unit_cost
+        decimal_19_4 cost_amount
+    }
+    tax_codes {
+        bigint id PK
+    }
+    accounts {
+        bigint id PK
+    }
+    payment_terms {
+        bigint id PK
+    }
+    items {
+        bigint id PK
+    }
+    units {
+        bigint id PK
+    }
+    warehouses {
+        bigint id PK
+    }
+    fob_terms {
+        bigint id PK
+    }
+    shipping_methods {
+        bigint id PK
+    }
+    sales_order_lines {
+        bigint id PK
+    }
+    journal_entries {
+        bigint id PK
+    }
+    tax_transaction_codes {
+        char_2 code PK
+    }
+    bank_accounts {
+        bigint id PK
+    }
+    expense_entries {
+        bigint id PK
+    }
+    vendor_categories |o--o{ vendors : "category_id"
+    tax_codes |o--o{ vendors : "default_pph_tax_code_id"
+    accounts |o--o{ vendors : "down_payment_account_id"
+    accounts |o--o{ vendors : "payable_account_id"
+    payment_terms |o--o{ vendors : "payment_term_id"
+    accounts |o--o{ vendors : "purchase_account_id"
+    vendors ||--o{ vendor_bank_accounts : "vendor_id"
+    vendors ||--o{ vendor_branch : "vendor_id"
+    items ||--o{ vendor_prices : "item_id"
+    units |o--o{ vendor_prices : "unit_id"
+    vendors ||--o{ vendor_prices : "vendor_id"
+    items |o--o{ purchase_request_lines : "item_id"
+    purchase_requests ||--o{ purchase_request_lines : "purchase_request_id"
+    units |o--o{ purchase_request_lines : "unit_id"
+    warehouses |o--o{ purchase_request_lines : "warehouse_id"
+    fob_terms |o--o{ purchase_orders : "fob_term_id"
+    payment_terms |o--o{ purchase_orders : "payment_term_id"
+    shipping_methods |o--o{ purchase_orders : "shipping_method_id"
+    vendor_bank_accounts |o--o{ purchase_orders : "vendor_bank_account_id"
+    vendors ||--o{ purchase_orders : "vendor_id"
+    items |o--o{ purchase_order_lines : "item_id"
+    purchase_orders ||--o{ purchase_order_lines : "purchase_order_id"
+    purchase_request_lines |o--o{ purchase_order_lines : "purchase_request_line_id"
+    sales_order_lines |o--o{ purchase_order_lines : "sales_order_line_id"
+    tax_codes |o--o{ purchase_order_lines : "tax2_code_id"
+    tax_codes |o--o{ purchase_order_lines : "tax_code_id"
+    units |o--o{ purchase_order_lines : "unit_id"
+    warehouses |o--o{ purchase_order_lines : "warehouse_id"
+    fob_terms |o--o{ goods_receipts : "fob_term_id"
+    journal_entries |o--o{ goods_receipts : "journal_entry_id"
+    shipping_methods |o--o{ goods_receipts : "shipping_method_id"
+    vendors ||--o{ goods_receipts : "vendor_id"
+    goods_receipts ||--o{ goods_receipt_lines : "goods_receipt_id"
+    items |o--o{ goods_receipt_lines : "item_id"
+    purchase_order_lines |o--o{ goods_receipt_lines : "purchase_order_line_id"
+    units |o--o{ goods_receipt_lines : "unit_id"
+    warehouses |o--o{ goods_receipt_lines : "warehouse_id"
+    journal_entries |o--o{ purchase_down_payments : "journal_entry_id"
+    payment_terms |o--o{ purchase_down_payments : "payment_term_id"
+    purchase_orders |o--o{ purchase_down_payments : "purchase_order_id"
+    tax_codes |o--o{ purchase_down_payments : "tax_code_id"
+    vendor_bank_accounts |o--o{ purchase_down_payments : "vendor_bank_account_id"
+    vendors ||--o{ purchase_down_payments : "vendor_id"
+    fob_terms |o--o{ purchase_invoices : "fob_term_id"
+    journal_entries |o--o{ purchase_invoices : "journal_entry_id"
+    payment_terms |o--o{ purchase_invoices : "payment_term_id"
+    shipping_methods |o--o{ purchase_invoices : "shipping_method_id"
+    tax_transaction_codes |o--o{ purchase_invoices : "tax_transaction_code"
+    vendor_bank_accounts |o--o{ purchase_invoices : "vendor_bank_account_id"
+    vendors ||--o{ purchase_invoices : "vendor_id"
+    accounts |o--o{ purchase_invoice_lines : "account_id"
+    goods_receipt_lines |o--o{ purchase_invoice_lines : "goods_receipt_line_id"
+    items |o--o{ purchase_invoice_lines : "item_id"
+    purchase_invoices ||--o{ purchase_invoice_lines : "purchase_invoice_id"
+    purchase_order_lines |o--o{ purchase_invoice_lines : "purchase_order_line_id"
+    tax_codes |o--o{ purchase_invoice_lines : "tax2_code_id"
+    tax_codes |o--o{ purchase_invoice_lines : "tax_code_id"
+    units |o--o{ purchase_invoice_lines : "unit_id"
+    warehouses |o--o{ purchase_invoice_lines : "warehouse_id"
+    purchase_down_payments ||--o{ purchase_invoice_down_payments : "purchase_down_payment_id"
+    purchase_invoices ||--o{ purchase_invoice_down_payments : "purchase_invoice_id"
+    bank_accounts ||--o{ purchase_payments : "bank_account_id"
+    journal_entries |o--o{ purchase_payments : "journal_entry_id"
+    vendors ||--o{ purchase_payments : "vendor_id"
+    accounts |o--o{ purchase_payment_allocations : "discount_account_id"
+    expense_entries |o--o{ purchase_payment_allocations : "expense_entry_id"
+    tax_codes |o--o{ purchase_payment_allocations : "pph_tax_code_id"
+    purchase_down_payments |o--o{ purchase_payment_allocations : "purchase_down_payment_id"
+    purchase_invoices |o--o{ purchase_payment_allocations : "purchase_invoice_id"
+    purchase_payments ||--o{ purchase_payment_allocations : "purchase_payment_id"
+    goods_receipts |o--o{ purchase_returns : "goods_receipt_id"
+    journal_entries |o--o{ purchase_returns : "journal_entry_id"
+    purchase_down_payments |o--o{ purchase_returns : "purchase_down_payment_id"
+    purchase_invoices |o--o{ purchase_returns : "purchase_invoice_id"
+    vendors ||--o{ purchase_returns : "vendor_id"
+    goods_receipt_lines |o--o{ purchase_return_lines : "goods_receipt_line_id"
+    items |o--o{ purchase_return_lines : "item_id"
+    purchase_invoice_lines |o--o{ purchase_return_lines : "purchase_invoice_line_id"
+    purchase_returns ||--o{ purchase_return_lines : "purchase_return_id"
+    tax_codes |o--o{ purchase_return_lines : "tax2_code_id"
+    tax_codes |o--o{ purchase_return_lines : "tax_code_id"
+    units |o--o{ purchase_return_lines : "unit_id"
+    warehouses |o--o{ purchase_return_lines : "warehouse_id"

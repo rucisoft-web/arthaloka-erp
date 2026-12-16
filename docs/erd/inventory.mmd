@@ -1,0 +1,325 @@
+erDiagram
+    units {
+        bigint id PK
+        bigint company_id FK
+        varchar_20 code
+        varchar_50 name
+    }
+    item_categories {
+        bigint id PK
+        bigint company_id FK
+        bigint parent_id FK
+        varchar_30 code
+        varchar_100 name
+        json default_accounts
+    }
+    brands {
+        bigint id PK
+        bigint company_id FK
+        varchar_100 name
+    }
+    warehouses {
+        bigint id PK
+        bigint company_id FK
+        bigint branch_id FK
+        varchar_20 code
+        varchar_100 name
+        varchar_255 description
+        text address
+        varchar_100 person_in_charge
+        bool is_damaged_goods
+        bool is_consignment
+        bool is_active
+    }
+    items {
+        bigint id PK
+        bigint company_id FK
+        varchar_50 code
+        varchar_50 barcode
+        varchar_200 name
+        varchar_20 type
+        bigint category_id FK
+        bigint brand_id FK
+        bigint base_unit_id FK
+        bigint sales_unit_id FK
+        bigint purchase_unit_id FK
+        varchar_10 tracking
+        decimal_7_4 waste_percent
+        decimal_19_4 sales_price
+        decimal_19_6 min_sales_qty
+        decimal_19_4 purchase_price
+        decimal_19_6 min_purchase_qty
+        bigint main_vendor_id FK
+        decimal_19_6 min_stock
+        decimal_19_6 max_stock
+        bigint sales_tax_code_id FK
+        bigint purchase_tax_code_id FK
+        bigint pph_tax_code_id FK
+        bigint inventory_account_id FK
+        bigint sales_account_id FK
+        bigint sales_return_account_id FK
+        bigint sales_discount_account_id FK
+        bigint delivered_goods_account_id FK
+        bigint cogs_account_id FK
+        bigint purchase_return_account_id FK
+        bigint unbilled_purchase_account_id FK
+        bigint expense_account_id FK
+        decimal_12_4 weight
+        varchar_50 dimensions
+        varchar_255 image_path
+        bool is_active
+    }
+    item_units {
+        bigint id PK
+        bigint company_id FK
+        bigint item_id FK
+        bigint unit_id FK
+        decimal_19_6 ratio
+        decimal_19_4 sales_price
+        varchar_50 barcode
+    }
+    item_bundle_components {
+        bigint id PK
+        bigint company_id FK
+        bigint item_id FK
+        bigint component_item_id FK
+        bigint unit_id FK
+        decimal_19_6 qty
+    }
+    item_warehouse_balances {
+        bigint id PK
+        bigint company_id FK
+        bigint item_id FK
+        bigint warehouse_id FK
+        decimal_19_6 qty_on_hand
+        decimal_19_6 qty_ordered
+        decimal_19_6 qty_on_order
+        decimal_19_6 qty_in_transit
+        decimal_19_4 value
+        decimal_19_4 avg_cost
+    }
+    cost_layers {
+        bigint id PK
+        bigint company_id FK
+        bigint item_id FK
+        bigint warehouse_id FK
+        date date
+        bigint stock_movement_id
+        decimal_19_6 qty_in
+        decimal_19_6 qty_remaining
+        decimal_19_4 unit_cost
+    }
+    stock_movements {
+        bigint id PK
+        bigint company_id FK
+        bigint item_id FK
+        bigint warehouse_id FK
+        date date
+        bigint sequence
+        varchar_60 source_type
+        bigint source_id
+        varchar_40 source_number
+        bigint source_line_id
+        decimal_19_6 qty
+        decimal_19_4 unit_cost
+        decimal_19_4 total_cost
+        decimal_19_6 running_qty
+        decimal_19_4 running_value
+        varchar_80 serial_or_batch
+        date expiry_date
+        bool cost_is_final
+    }
+    item_batches {
+        bigint id PK
+        bigint company_id FK
+        bigint item_id FK
+        bigint warehouse_id FK
+        varchar_80 number
+        varchar_10 kind
+        date expiry_date
+        decimal_19_6 qty_on_hand
+    }
+    item_transfers {
+        bigint id PK
+        bigint company_id FK
+        bigint branch_id FK
+        bigint department_id FK
+        bigint project_id FK
+        varchar_40 number
+        date date
+        varchar_20 status
+        varchar_10 process
+        bigint from_warehouse_id FK
+        bigint to_warehouse_id FK
+        bigint send_transfer_id FK
+        varchar_15 shipment_status
+    }
+    item_transfer_lines {
+        bigint id PK
+        bigint company_id FK
+        bigint item_transfer_id FK
+        smallint line_no
+        bigint item_id FK
+        varchar_255 item_name
+        bigint unit_id FK
+        decimal_19_6 qty
+        decimal_19_6 unit_ratio
+        decimal_19_6 qty_base
+        bigint department_id FK
+        bigint project_id FK
+        bigint send_line_id FK
+        varchar_80 serial_or_batch
+        decimal_19_4 unit_cost
+        decimal_19_6 qty_received
+    }
+    inventory_adjustments {
+        bigint id PK
+        bigint company_id FK
+        bigint branch_id FK
+        bigint department_id FK
+        bigint project_id FK
+        varchar_40 number
+        date date
+        varchar_20 status
+        bigint journal_entry_id FK
+        bigint adjustment_account_id FK
+        varchar_60 source_type
+        bigint source_id
+        bool is_opening_balance
+    }
+    inventory_adjustment_lines {
+        bigint id PK
+        bigint company_id FK
+        bigint inventory_adjustment_id FK
+        smallint line_no
+        bigint item_id FK
+        varchar_255 item_name
+        bigint unit_id FK
+        decimal_19_6 qty
+        decimal_19_6 unit_ratio
+        decimal_19_6 qty_base
+        bigint warehouse_id FK
+        bigint department_id FK
+        bigint project_id FK
+        varchar_3 adjustment_type
+        decimal_19_4 unit_cost
+        decimal_19_4 total_cost
+        varchar_80 serial_or_batch
+        date expiry_date
+    }
+    stocktake_orders {
+        bigint id PK
+        bigint company_id FK
+        bigint branch_id FK
+        bigint department_id FK
+        bigint project_id FK
+        varchar_40 number
+        date date
+        varchar_20 status
+        bigint warehouse_id FK
+        date start_date
+        varchar_100 person_in_charge
+        varchar_100 counted_by
+        json filters
+        timestamp snapshot_at
+        bigint inventory_adjustment_id FK
+    }
+    stocktake_order_lines {
+        bigint id PK
+        bigint company_id FK
+        bigint stocktake_order_id FK
+        bigint item_id FK
+        bigint unit_id FK
+        varchar_80 serial_or_batch
+        decimal_19_6 system_qty
+        decimal_19_6 counted_qty
+        decimal_19_4 unit_cost
+    }
+    stocktake_results {
+        bigint id PK
+        bigint company_id FK
+        bigint branch_id FK
+        bigint department_id FK
+        bigint project_id FK
+        varchar_40 number
+        date date
+        varchar_20 status
+        bigint stocktake_order_id FK
+    }
+    stocktake_result_lines {
+        bigint id PK
+        bigint company_id FK
+        bigint stocktake_result_id FK
+        bigint item_id FK
+        bigint unit_id FK
+        decimal_19_6 qty
+        decimal_19_6 unit_ratio
+        decimal_19_6 qty_base
+        varchar_80 serial_or_batch
+    }
+    accounts {
+        bigint id PK
+    }
+    vendors {
+        bigint id PK
+    }
+    tax_codes {
+        bigint id PK
+    }
+    journal_entries {
+        bigint id PK
+    }
+    item_categories |o--o{ item_categories : "parent_id"
+    units ||--o{ items : "base_unit_id"
+    brands |o--o{ items : "brand_id"
+    item_categories |o--o{ items : "category_id"
+    accounts |o--o{ items : "cogs_account_id"
+    accounts |o--o{ items : "delivered_goods_account_id"
+    accounts |o--o{ items : "expense_account_id"
+    accounts |o--o{ items : "inventory_account_id"
+    vendors |o--o{ items : "main_vendor_id"
+    tax_codes |o--o{ items : "pph_tax_code_id"
+    accounts |o--o{ items : "purchase_return_account_id"
+    tax_codes |o--o{ items : "purchase_tax_code_id"
+    units |o--o{ items : "purchase_unit_id"
+    accounts |o--o{ items : "sales_account_id"
+    accounts |o--o{ items : "sales_discount_account_id"
+    accounts |o--o{ items : "sales_return_account_id"
+    tax_codes |o--o{ items : "sales_tax_code_id"
+    units |o--o{ items : "sales_unit_id"
+    accounts |o--o{ items : "unbilled_purchase_account_id"
+    items ||--o{ item_units : "item_id"
+    units ||--o{ item_units : "unit_id"
+    items ||--o{ item_bundle_components : "component_item_id"
+    items ||--o{ item_bundle_components : "item_id"
+    units ||--o{ item_bundle_components : "unit_id"
+    items ||--o{ item_warehouse_balances : "item_id"
+    warehouses ||--o{ item_warehouse_balances : "warehouse_id"
+    items ||--o{ cost_layers : "item_id"
+    warehouses ||--o{ cost_layers : "warehouse_id"
+    items ||--o{ stock_movements : "item_id"
+    warehouses ||--o{ stock_movements : "warehouse_id"
+    items ||--o{ item_batches : "item_id"
+    warehouses ||--o{ item_batches : "warehouse_id"
+    warehouses ||--o{ item_transfers : "from_warehouse_id"
+    item_transfers |o--o{ item_transfers : "send_transfer_id"
+    warehouses ||--o{ item_transfers : "to_warehouse_id"
+    items |o--o{ item_transfer_lines : "item_id"
+    item_transfers ||--o{ item_transfer_lines : "item_transfer_id"
+    item_transfer_lines |o--o{ item_transfer_lines : "send_line_id"
+    units |o--o{ item_transfer_lines : "unit_id"
+    accounts ||--o{ inventory_adjustments : "adjustment_account_id"
+    journal_entries |o--o{ inventory_adjustments : "journal_entry_id"
+    inventory_adjustments ||--o{ inventory_adjustment_lines : "inventory_adjustment_id"
+    items |o--o{ inventory_adjustment_lines : "item_id"
+    units |o--o{ inventory_adjustment_lines : "unit_id"
+    warehouses |o--o{ inventory_adjustment_lines : "warehouse_id"
+    inventory_adjustments |o--o{ stocktake_orders : "inventory_adjustment_id"
+    warehouses ||--o{ stocktake_orders : "warehouse_id"
+    items ||--o{ stocktake_order_lines : "item_id"
+    stocktake_orders ||--o{ stocktake_order_lines : "stocktake_order_id"
+    units ||--o{ stocktake_order_lines : "unit_id"
+    stocktake_orders ||--o{ stocktake_results : "stocktake_order_id"
+    items ||--o{ stocktake_result_lines : "item_id"
+    stocktake_results ||--o{ stocktake_result_lines : "stocktake_result_id"
+    units ||--o{ stocktake_result_lines : "unit_id"

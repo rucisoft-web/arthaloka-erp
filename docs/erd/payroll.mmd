@@ -1,0 +1,110 @@
+erDiagram
+    employees {
+        bigint id PK
+        bigint company_id FK
+        bigint branch_id FK
+        bigint department_id FK
+        bigint user_id FK
+        varchar_30 code
+        varchar_10 salutation
+        varchar_150 name
+        text nik
+        text npwp
+        varchar_100 position
+        date join_date
+        date resign_date
+        varchar_150 email
+        varchar_30 phone
+        text address
+        varchar_3 nationality
+        bool is_salesperson
+        bool is_pph21_subject
+        varchar_30 employment_status
+        bool uses_ptkp
+        varchar_5 ptkp_status
+        varchar_2 ter_category
+        tinyint pph_start_month
+        decimal_19_4 prior_income
+        decimal_19_4 prior_pph21
+        varchar_60 bank_name
+        text bank_account_number
+        varchar_100 bank_account_holder
+        bool is_active
+    }
+    salary_components {
+        bigint id PK
+        bigint company_id FK
+        varchar_20 code
+        varchar_100 name
+        varchar_15 type
+        bool is_taxable
+        varchar_20 bpjs_type
+        bigint expense_account_id FK
+        bigint liability_account_id FK
+        bool is_active
+    }
+    employee_salary_components {
+        bigint id PK
+        bigint company_id FK
+        bigint employee_id FK
+        bigint salary_component_id FK
+        decimal_19_4 amount
+    }
+    salary_records {
+        bigint id PK
+        bigint company_id FK
+        bigint branch_id FK
+        bigint department_id FK
+        bigint project_id FK
+        varchar_40 number
+        date date
+        varchar_20 status
+        bigint journal_entry_id FK
+        smallint period_year
+        tinyint period_month
+        bigint salary_payable_account_id FK
+        bigint pph21_payable_account_id FK
+        decimal_19_4 total_earnings
+        decimal_19_4 total_deductions
+        decimal_19_4 total_pph21
+        decimal_19_4 net_pay
+        decimal_19_4 paid_amount
+    }
+    salary_record_employees {
+        bigint id PK
+        bigint company_id FK
+        bigint salary_record_id FK
+        bigint employee_id FK
+        bigint department_id FK
+        bigint project_id FK
+        decimal_19_4 earnings
+        decimal_19_4 deductions
+        varchar_10 pph21_method
+        decimal_9_6 pph21_rate
+        decimal_19_4 pph21_amount
+        decimal_19_4 net_pay
+    }
+    salary_record_lines {
+        bigint id PK
+        bigint company_id FK
+        bigint salary_record_employee_id FK
+        bigint salary_component_id FK
+        decimal_19_4 amount
+    }
+    accounts {
+        bigint id PK
+    }
+    journal_entries {
+        bigint id PK
+    }
+    accounts |o--o{ salary_components : "expense_account_id"
+    accounts |o--o{ salary_components : "liability_account_id"
+    employees ||--o{ employee_salary_components : "employee_id"
+    salary_components ||--o{ employee_salary_components : "salary_component_id"
+    journal_entries |o--o{ salary_records : "journal_entry_id"
+    accounts |o--o{ salary_records : "pph21_payable_account_id"
+    accounts ||--o{ salary_records : "salary_payable_account_id"
+    employees ||--o{ salary_record_employees : "employee_id"
+    salary_records ||--o{ salary_record_employees : "salary_record_id"
+    salary_components ||--o{ salary_record_lines : "salary_component_id"
+    salary_record_employees ||--o{ salary_record_lines : "salary_record_employee_id"

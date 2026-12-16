@@ -1,0 +1,193 @@
+erDiagram
+    bank_accounts {
+        bigint id PK
+        bigint company_id FK
+        bigint account_id FK
+        bigint branch_id FK
+        varchar_10 kind
+        varchar_20 bank_code
+        varchar_100 bank_branch
+        text account_number
+        varchar_150 account_holder
+        char_3 currency_code FK
+        varchar_30 integration_driver
+        text integration_config
+        timestamp last_synced_at
+        decimal_19_4 petty_cash_limit
+        bool is_active
+    }
+    cash_receipts {
+        bigint id PK
+        bigint company_id FK
+        bigint branch_id FK
+        bigint department_id FK
+        bigint project_id FK
+        varchar_40 number
+        date date
+        varchar_20 status
+        char_3 currency_code FK
+        decimal_19_6 exchange_rate
+        bigint journal_entry_id FK
+        bigint bank_account_id FK
+        varchar_40 voucher_number
+        varchar_150 payer_name
+        varchar_40 cheque_number
+        date cheque_date
+        decimal_19_4 amount
+    }
+    cash_receipt_lines {
+        bigint id PK
+        bigint company_id FK
+        bigint cash_receipt_id FK
+        smallint line_no
+        bigint account_id FK
+        decimal_19_4 amount
+        bigint department_id FK
+        bigint project_id FK
+        varchar_20 partner_type
+        bigint partner_id
+        varchar_255 memo
+    }
+    cash_payments {
+        bigint id PK
+        bigint company_id FK
+        bigint branch_id FK
+        bigint department_id FK
+        bigint project_id FK
+        varchar_40 number
+        date date
+        varchar_20 status
+        char_3 currency_code FK
+        decimal_19_6 exchange_rate
+        bigint journal_entry_id FK
+        bigint bank_account_id FK
+        varchar_40 voucher_number
+        varchar_150 payee_name
+        varchar_20 payment_method
+        varchar_40 cheque_number
+        date cheque_date
+        bool is_petty_cash_replenishment
+        decimal_19_4 amount
+    }
+    cash_payment_lines {
+        bigint id PK
+        bigint company_id FK
+        bigint cash_payment_id FK
+        smallint line_no
+        bigint account_id FK
+        decimal_19_4 amount
+        bigint department_id FK
+        bigint project_id FK
+        varchar_20 partner_type
+        bigint partner_id
+        varchar_40 petty_voucher_number
+        varchar_60 source_type
+        bigint source_id
+        varchar_255 memo
+    }
+    bank_transfers {
+        bigint id PK
+        bigint company_id FK
+        bigint branch_id FK
+        bigint department_id FK
+        bigint project_id FK
+        varchar_40 number
+        date date
+        varchar_20 status
+        char_3 currency_code FK
+        decimal_19_6 exchange_rate
+        bigint journal_entry_id FK
+        bigint from_bank_account_id FK
+        bigint to_bank_account_id FK
+        decimal_19_4 amount
+        decimal_19_4 to_amount
+        decimal_19_6 to_exchange_rate
+    }
+    bank_transfer_charges {
+        bigint id PK
+        bigint company_id FK
+        bigint bank_transfer_id FK
+        bigint account_id FK
+        varchar_10 charged_to
+        decimal_19_4 amount
+        varchar_255 memo
+    }
+    bank_statements {
+        bigint id PK
+        bigint company_id FK
+        bigint bank_account_id FK
+        date period_start
+        date period_end
+        varchar_10 source
+        varchar_255 file_name
+        decimal_19_4 opening_balance
+        decimal_19_4 closing_balance
+        bigint imported_by FK
+    }
+    bank_statement_lines {
+        bigint id PK
+        bigint company_id FK
+        bigint bank_statement_id FK
+        bigint bank_account_id FK
+        date date
+        varchar_255 description
+        decimal_19_4 debit
+        decimal_19_4 credit
+        decimal_19_4 balance
+        varchar_64 external_id
+        varchar_15 match_status
+        bigint journal_line_id FK
+    }
+    bank_reconciliations {
+        bigint id PK
+        bigint company_id FK
+        bigint bank_account_id FK
+        date statement_date
+        decimal_19_4 statement_balance
+        decimal_19_4 book_balance
+        decimal_19_4 deposits_in_transit
+        decimal_19_4 outstanding_cheques
+        decimal_19_4 difference
+        varchar_15 status
+        bigint completed_by FK
+        timestamp completed_at
+    }
+    bank_reconciliation_items {
+        bigint id PK
+        bigint company_id FK
+        bigint bank_reconciliation_id FK
+        bigint journal_line_id FK,UK
+        bigint bank_statement_line_id FK
+        date cleared_date
+    }
+    accounts {
+        bigint id PK
+    }
+    journal_entries {
+        bigint id PK
+    }
+    journal_lines {
+        bigint id PK
+    }
+    accounts ||--o{ bank_accounts : "account_id"
+    bank_accounts ||--o{ cash_receipts : "bank_account_id"
+    journal_entries |o--o{ cash_receipts : "journal_entry_id"
+    accounts ||--o{ cash_receipt_lines : "account_id"
+    cash_receipts ||--o{ cash_receipt_lines : "cash_receipt_id"
+    bank_accounts ||--o{ cash_payments : "bank_account_id"
+    journal_entries |o--o{ cash_payments : "journal_entry_id"
+    accounts ||--o{ cash_payment_lines : "account_id"
+    cash_payments ||--o{ cash_payment_lines : "cash_payment_id"
+    bank_accounts ||--o{ bank_transfers : "from_bank_account_id"
+    journal_entries |o--o{ bank_transfers : "journal_entry_id"
+    bank_accounts ||--o{ bank_transfers : "to_bank_account_id"
+    accounts ||--o{ bank_transfer_charges : "account_id"
+    bank_transfers ||--o{ bank_transfer_charges : "bank_transfer_id"
+    bank_accounts ||--o{ bank_statements : "bank_account_id"
+    bank_accounts ||--o{ bank_statement_lines : "bank_account_id"
+    bank_statements ||--o{ bank_statement_lines : "bank_statement_id"
+    journal_lines |o--o{ bank_statement_lines : "journal_line_id"
+    bank_accounts ||--o{ bank_reconciliations : "bank_account_id"
+    bank_reconciliations ||--o{ bank_reconciliation_items : "bank_reconciliation_id"
+    bank_statement_lines |o--o{ bank_reconciliation_items : "bank_statement_line_id"
+    journal_lines ||--o{ bank_reconciliation_items : "journal_line_id"
